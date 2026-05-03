@@ -2,7 +2,7 @@ use anyhow::Result;
 
 use crate::capability::{Capability, ModuleImports};
 
-const ALLOWED_CAPABILITIES: &[Capability] = &[Capability::FsRead];
+const ALLOWED_CAPABILITIES: &[Capability] = &[Capability::FsRead, Capability::FsWrite];
 
 pub fn ensure_allowed(imports: &ModuleImports) -> Result<()> {
     if !imports.unknown().is_empty() {

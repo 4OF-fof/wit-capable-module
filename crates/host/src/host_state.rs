@@ -1,25 +1,23 @@
-use std::collections::HashMap;
+use std::fs;
+use std::path::Path;
 
-pub struct HostState {
-    files: HashMap<String, String>,
-}
+pub struct HostState;
 
 impl HostState {
     pub fn sample() -> Self {
-        Self {
-            files: HashMap::from([("hello.txt".to_string(), "hello from host".to_string())]),
-        }
+        Self
     }
 
     pub fn read_file(&mut self, path: String) -> Result<String, String> {
-        self.files
-            .get(&path)
-            .cloned()
-            .ok_or_else(|| format!("file not found: {path}"))
+        fs::read_to_string(&path).map_err(|error| format!("failed to read {path}: {error}"))
     }
 
     pub fn write_file(&mut self, path: String, contents: String) -> Result<(), String> {
-        self.files.insert(path, contents);
-        Ok(())
+        if let Some(parent) = Path::new(&path).parent() {
+            fs::create_dir_all(parent)
+                .map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
+        }
+
+        fs::write(&path, contents).map_err(|error| format!("failed to write {path}: {error}"))
     }
 }

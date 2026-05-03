@@ -25,7 +25,7 @@ host は component の import interface を見て capability を検出します�
 
 `fs-copy` module はファイル読み書きを直接行わず、`fs-read` / `fs-write` import だけを通して host とやりとりします。
 
-現在の host はコード内の `ALLOWED_CAPABILITIES` で許可 capability を固定しています。初期値は `fs/read` のみなので、`fs/write` を要求する module は instantiate 前に拒否されます。
+現在の host はコード内の `ALLOWED_CAPABILITIES` で許可 capability を固定しています。初期値は `fs/read` と `fs/write` です。
 
 host は module 固有の WIT world を登録しません。共有 capability package だけを知っており、module は component wasm を `modules/` に配置するだけで追加できます。実行対象の共通 contract は `run(input: string) -> result<string, string>` export です。
 
@@ -47,11 +47,11 @@ cp target/wasm32-unknown-unknown/release/patchouli_module_fs_copy.component.wasm
 cargo run -p patchouli-host
 ```
 
-初期状態では `fs/write` が許可されていないため、次のように拒否されます。
+`fs-copy` module は project root の `test/test.txt` を `test/test-copy.txt` にコピーします。
 
 ```text
 module capabilities: fs/read, fs/write
-Error: module requested denied capabilities: fs/write
+copied test/test.txt to test/test-copy.txt
 ```
 
 capability を持たない module の確認:
