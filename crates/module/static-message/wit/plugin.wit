@@ -1,0 +1,5 @@
+package patchouli:module-static-message;
+
+world plugin {
+  export run: func(input: string) -> result<string, string>;
+}

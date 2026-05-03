@@ -1,0 +1,10 @@
+package patchouli:capabilities;
+
+interface fs-read {
+  read-file: func(path: string) -> result<string, string>;
+}
+
+interface fs-write {
+  write-file: func(path: string, contents: string) -> result<_, string>;
+}
+

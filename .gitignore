@@ -1,0 +1,10 @@
+/target/
+
+# Generated module artifacts.
+/modules/*.wasm
+/modules/*.component.wasm
+
+# Local/editor noise.
+.DS_Store
+*.swp
+*.swo

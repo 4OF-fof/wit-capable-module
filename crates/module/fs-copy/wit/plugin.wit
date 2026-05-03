@@ -1,0 +1,8 @@
+package patchouli:module-fs-copy;
+
+world plugin {
+  import patchouli:capabilities/fs-read;
+  import patchouli:capabilities/fs-write;
+
+  export run: func(input: string) -> result<string, string>;
+}

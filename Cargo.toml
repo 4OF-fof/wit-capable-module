@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "crates/host",
+    "crates/module/fs-copy",
+    "crates/module/static-message",
+    "crates/module/wasi-fs-read",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+publish = false

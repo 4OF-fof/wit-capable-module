@@ -1,0 +1,6 @@
+package patchouli:module-wasi-fs-read;
+
+world plugin {
+  export run: func(input: string) -> result<string, string>;
+}
+
